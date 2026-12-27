@@ -1,0 +1,55 @@
+"""Plain-language explanations shown in the UI. One source for web, Angular and mobile."""
+
+STEPS = {
+    "understand": ("Understanding your question",
+                   "Works out the topic and place, and screens out misuse.",
+                   "Gemini Decision 2 (keyword rules when it is off)"),
+    "cache": ("Checking recent answers",
+              "If someone asked this a moment ago, the saved answer is reused.",
+              "In-memory cache or Memorystore"),
+    "query": ("Looking up the data",
+              "Common questions go straight to one data query and a fixed sentence template.",
+              "BigQuery Places, Roads and Street View Insights"),
+    "agent": ("Asking the specialist agents",
+              "A router agent hands the question to places, roads or imagery specialists.",
+              "Google ADK with Gemini"),
+    "verify": ("Fact-checking the answer",
+               "Compares the written answer with the data the agents retrieved.",
+               "Gemini Decision 2"),
+}
+
+TECH = [
+    {"name": "A2UI 1.0", "layer": "Screen",
+     "plain": "The server describes cards, charts and maps as data, and your app draws them with its own "
+              "components. No code is sent to your device."},
+    {"name": "AG-UI", "layer": "Connection",
+     "plain": "Streams what the agent is doing, step by step, so you are not left staring at a spinner."},
+    {"name": "Angular", "layer": "Screen",
+     "plain": "Google's web framework, used by the Angular version of this app, with Google's A2UI renderer and Angular Material."},
+    {"name": "Google ADK", "layer": "Agents",
+     "plain": "The toolkit that runs a team of AI agents, each with its own tools and skills."},
+    {"name": "Gemini", "layer": "AI models",
+     "plain": "Reads questions, chooses tools, writes answers and can inspect street photos."},
+    {"name": "BigQuery", "layer": "Data",
+     "plain": "Holds the places, road traffic and street asset data, and does the heavy counting."},
+    {"name": "Google Maps Platform", "layer": "Map",
+     "plain": "Draws the base map. Without a Maps key you see a simple drawn map instead."},
+    {"name": "A2A", "layer": "Connection",
+     "plain": "Lets other AI agents discover this one and ask it questions."},
+    {"name": "MCP", "layer": "Connection",
+     "plain": "A common plug for tools. Can connect the agent to Google's own Maps and BigQuery servers."},
+    {"name": "Model Armor", "layer": "Safety",
+     "plain": "When switched on, screens questions for attempts to trick the AI."},
+    {"name": "Isochrones API", "layer": "Data",
+     "plain": "Draws the real area you can reach in a set time along actual roads, not a circle. "
+              "Google offers it as a Preview."},
+    {"name": "Token-bucket rate limit", "layer": "Safety",
+     "plain": "Each person has a refilling allowance, so one heavy user cannot slow everyone else. "
+              "Questions that need the AI cost more."},
+    {"name": "Route Optimization API", "layer": "Data",
+     "plain": "Decides which van visits which stop, and in what order, within capacity and shift limits."},
+    {"name": "Memory Bank", "layer": "Agent",
+     "plain": "When switched on, the agent can recall what you told it in earlier chats, such as your usual depot."},
+    {"name": "Cloud Run", "layer": "Hosting",
+     "plain": "Runs the service in the cloud and adds copies of it when more people arrive."},
+]

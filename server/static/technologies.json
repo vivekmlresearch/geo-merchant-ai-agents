@@ -1,0 +1,408 @@
+[
+  {
+    "id": 1,
+    "name": "Google ADK",
+    "original": "✓",
+    "use": "Orchestrate specialist geospatial agents",
+    "category": "1. AI agents and orchestration"
+  },
+  {
+    "id": 2,
+    "name": "ADK Multi-Agent Architecture",
+    "original": "✓",
+    "use": "Coordinate traffic, location and delivery agents",
+    "category": "1. AI agents and orchestration"
+  },
+  {
+    "id": 3,
+    "name": "ADK Agent Skills",
+    "original": "✓",
+    "use": "Merchant-specific domain expertise",
+    "category": "1. AI agents and orchestration"
+  },
+  {
+    "id": 4,
+    "name": "Gemini Agent Runtime",
+    "original": "○",
+    "use": "Automatically scale agent execution",
+    "category": "1. AI agents and orchestration"
+  },
+  {
+    "id": 5,
+    "name": "Managed Agents API",
+    "original": "○",
+    "use": "Managed autonomous merchant workflows",
+    "category": "1. AI agents and orchestration"
+  },
+  {
+    "id": 6,
+    "name": "Agent Platform Sessions",
+    "original": "○",
+    "use": "Persistent merchant conversations",
+    "category": "1. AI agents and orchestration"
+  },
+  {
+    "id": 7,
+    "name": "Memory Bank",
+    "original": "◐",
+    "use": "Remember merchant preferences with consent",
+    "category": "1. AI agents and orchestration"
+  },
+  {
+    "id": 8,
+    "name": "Agent2Agent (A2A)",
+    "original": "○",
+    "use": "Connect inventory, logistics and marketing agents",
+    "category": "1. AI agents and orchestration"
+  },
+  {
+    "id": 9,
+    "name": "Agent Garden",
+    "original": "○",
+    "use": "Accelerate specialist agent development",
+    "category": "1. AI agents and orchestration"
+  },
+  {
+    "id": 10,
+    "name": "Gemini Deep Research Agent",
+    "original": "○",
+    "use": "Regional market and competitor research",
+    "category": "1. AI agents and orchestration"
+  },
+  {
+    "id": 11,
+    "name": "Agent Gateway",
+    "original": "○",
+    "use": "Centralized agent access policies",
+    "category": "1. AI agents and orchestration"
+  },
+  {
+    "id": 12,
+    "name": "Agent Registry",
+    "original": "○",
+    "use": "Discover and govern merchant agent tools",
+    "category": "1. AI agents and orchestration"
+  },
+  {
+    "id": 13,
+    "name": "Agent Identity",
+    "original": "○",
+    "use": "Secure agent-level authentication",
+    "category": "1. AI agents and orchestration"
+  },
+  {
+    "id": 14,
+    "name": "Gemini Code Execution",
+    "original": "○",
+    "use": "Sandboxed profitability and location calculations",
+    "category": "1. AI agents and orchestration"
+  },
+  {
+    "id": 15,
+    "name": "Gemini",
+    "original": "✓",
+    "use": "Natural-language geospatial reasoning",
+    "category": "2. LLMs and advanced AI engineering"
+  },
+  {
+    "id": 16,
+    "name": "Gemini 4 Neon",
+    "original": "○",
+    "use": "Evaluate newer model capabilities for complex queries",
+    "category": "2. LLMs and advanced AI engineering"
+  },
+  {
+    "id": 17,
+    "name": "Gemini Live API",
+    "original": "○",
+    "use": "Voice-based merchant assistance",
+    "category": "2. LLMs and advanced AI engineering"
+  },
+  {
+    "id": 18,
+    "name": "Gemini Embeddings",
+    "original": "○",
+    "use": "Semantic merchant and product discovery",
+    "category": "2. LLMs and advanced AI engineering"
+  },
+  {
+    "id": 19,
+    "name": "Gemini Function Calling",
+    "original": "✓",
+    "use": "Execute Maps and BigQuery functions",
+    "category": "2. LLMs and advanced AI engineering"
+  },
+  {
+    "id": 20,
+    "name": "Gemini Structured Output",
+    "original": "✓",
+    "use": "Generate validated geospatial responses",
+    "category": "2. LLMs and advanced AI engineering"
+  },
+  {
+    "id": 21,
+    "name": "Gemini Context Caching",
+    "original": "○",
+    "use": "Reduce repeated context-processing costs",
+    "category": "2. LLMs and advanced AI engineering"
+  },
+  {
+    "id": 22,
+    "name": "Gemma",
+    "original": "○",
+    "use": "Lightweight merchant-specific models",
+    "category": "2. LLMs and advanced AI engineering"
+  },
+  {
+    "id": 23,
+    "name": "JAX",
+    "original": "○",
+    "use": "Accelerated numerical computation",
+    "category": "2. LLMs and advanced AI engineering"
+  },
+  {
+    "id": 24,
+    "name": "Flax NNX",
+    "original": "○",
+    "use": "Custom merchant prediction models",
+    "category": "2. LLMs and advanced AI engineering"
+  },
+  {
+    "id": 25,
+    "name": "Tunix",
+    "original": "○",
+    "use": "LLM post-training and reasoning optimization",
+    "category": "2. LLMs and advanced AI engineering"
+  },
+  {
+    "id": 26,
+    "name": "MaxText",
+    "original": "○",
+    "use": "Large-scale model training",
+    "category": "2. LLMs and advanced AI engineering"
+  },
+  {
+    "id": 27,
+    "name": "XLA",
+    "original": "○",
+    "use": "Hardware-level computational optimization",
+    "category": "2. LLMs and advanced AI engineering"
+  },
+  {
+    "id": 28,
+    "name": "Pallas",
+    "original": "○",
+    "use": "Custom accelerator kernels",
+    "category": "2. LLMs and advanced AI engineering"
+  },
+  {
+    "id": 29,
+    "name": "Cloud TPU",
+    "original": "○",
+    "use": "Large-scale custom model training",
+    "category": "2. LLMs and advanced AI engineering"
+  },
+  {
+    "id": 30,
+    "name": "TimesFM",
+    "original": "○",
+    "use": "Merchant demand and sales forecasting",
+    "category": "2. LLMs and advanced AI engineering"
+  },
+  {
+    "id": 31,
+    "name": "Google OR-Tools",
+    "original": "○",
+    "use": "Constrained delivery and logistics optimization",
+    "category": "2. LLMs and advanced AI engineering"
+  },
+  {
+    "id": 32,
+    "name": "ADK Evaluation Framework",
+    "original": "◐",
+    "use": "Automated agent regression testing",
+    "category": "3. AI agent evaluation — Evals"
+  },
+  {
+    "id": 33,
+    "name": "Gen AI Evaluation Service",
+    "original": "○",
+    "use": "Centralized agent quality measurement",
+    "category": "3. AI agent evaluation — Evals"
+  },
+  {
+    "id": 34,
+    "name": "Trajectory Evaluation",
+    "original": "◐",
+    "use": "Validate agent tool execution sequences",
+    "category": "3. AI agent evaluation — Evals"
+  },
+  {
+    "id": 35,
+    "name": "Rapid Evaluation",
+    "original": "○",
+    "use": "Test prompt and model changes",
+    "category": "3. AI agent evaluation — Evals"
+  },
+  {
+    "id": 36,
+    "name": "Test Case Evaluation",
+    "original": "○",
+    "use": "CI/CD quality gates",
+    "category": "3. AI agent evaluation — Evals"
+  },
+  {
+    "id": 37,
+    "name": "Online Evaluation Monitoring",
+    "original": "○",
+    "use": "Detect production quality degradation",
+    "category": "3. AI agent evaluation — Evals"
+  },
+  {
+    "id": 38,
+    "name": "Multi-turn Autoraters",
+    "original": "○",
+    "use": "Evaluate complex merchant conversations",
+    "category": "3. AI agent evaluation — Evals"
+  },
+  {
+    "id": 39,
+    "name": "Scenario Generation",
+    "original": "○",
+    "use": "Generate thousands of merchant scenarios",
+    "category": "3. AI agent evaluation — Evals"
+  },
+  {
+    "id": 40,
+    "name": "User Simulation",
+    "original": "○",
+    "use": "Simulate diverse merchant behavior",
+    "category": "3. AI agent evaluation — Evals"
+  },
+  {
+    "id": 41,
+    "name": "Environment Simulation",
+    "original": "○",
+    "use": "Simulate Maps API failures and latency",
+    "category": "3. AI agent evaluation — Evals"
+  },
+  {
+    "id": 42,
+    "name": "Custom Evaluation Rubrics",
+    "original": "○",
+    "use": "Measure business-specific answer quality",
+    "category": "3. AI agent evaluation — Evals"
+  },
+  {
+    "id": 43,
+    "name": "Automatic Prompt Optimization",
+    "original": "○",
+    "use": "Improve agent instructions systematically",
+    "category": "3. AI agent evaluation — Evals"
+  },
+  {
+    "id": 44,
+    "name": "Environment-based Evaluation (Harbor)",
+    "original": "○",
+    "use": "Evaluate stateful agent workflows — preview",
+    "category": "3. AI agent evaluation — Evals"
+  },
+  {
+    "id": 45,
+    "name": "BigQuery Evaluation Datasets",
+    "original": "○",
+    "use": "Maintain historical benchmark datasets",
+    "category": "3. AI agent evaluation — Evals"
+  },
+  {
+    "id": 46,
+    "name": "Gemini Model Armor",
+    "original": "○",
+    "use": "Evaluate and mitigate unsafe interactions",
+    "category": "3. AI agent evaluation — Evals"
+  },
+  {
+    "id": 47,
+    "name": "Cloud Trace",
+    "original": "◐",
+    "use": "Trace individual agent executions",
+    "category": "4. AI agent traceability and observability"
+  },
+  {
+    "id": 48,
+    "name": "Cloud Logging",
+    "original": "○",
+    "use": "Centralized agent execution logs",
+    "category": "4. AI agent traceability and observability"
+  },
+  {
+    "id": 49,
+    "name": "Cloud Monitoring",
+    "original": "○",
+    "use": "Track latency, throughput and availability",
+    "category": "4. AI agent traceability and observability"
+  },
+  {
+    "id": 50,
+    "name": "Cloud Observability",
+    "original": "○",
+    "use": "Unified production observability",
+    "category": "4. AI agent traceability and observability"
+  },
+  {
+    "id": 51,
+    "name": "Gemini Platform Topology",
+    "original": "○",
+    "use": "Visualize agent dependencies",
+    "category": "4. AI agent traceability and observability"
+  },
+  {
+    "id": 52,
+    "name": "Cloud Audit Logs",
+    "original": "○",
+    "use": "Audit merchant data access",
+    "category": "4. AI agent traceability and observability"
+  },
+  {
+    "id": 53,
+    "name": "BigQuery Agent Telemetry",
+    "original": "○",
+    "use": "Analyze historical agent interactions",
+    "category": "4. AI agent traceability and observability"
+  },
+  {
+    "id": 54,
+    "name": "Looker Agent Observability",
+    "original": "○",
+    "use": "Executive agent performance dashboards",
+    "category": "4. AI agent traceability and observability"
+  },
+  {
+    "id": 55,
+    "name": "Cloud Error Reporting",
+    "original": "○",
+    "use": "Detect recurring agent failures",
+    "category": "4. AI agent traceability and observability"
+  },
+  {
+    "id": 56,
+    "name": "Cloud Profiler",
+    "original": "○",
+    "use": "Identify application bottlenecks",
+    "category": "4. AI agent traceability and observability"
+  },
+  {
+    "id": 57,
+    "name": "Cloud Billing Export",
+    "original": "○",
+    "use": "Measure AI cost per merchant",
+    "category": "4. AI agent traceability and observability"
+  },
+  {
+    "id": 58,
+    "name": "Cloud Monitoring SLOs",
+    "original": "○",
+    "use": "Track reliability commitments",
+    "category": "4. AI agent traceability and observability"
+  }
+]

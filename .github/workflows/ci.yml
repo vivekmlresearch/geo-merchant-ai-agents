@@ -1,0 +1,75 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements-server.txt pytest httpx ag-ui-protocol jsonschema referencing
+      - run: |
+          git clone --depth 1 https://github.com/google/A2UI /tmp/a2ui
+          git clone --depth 1 https://github.com/ag-ui-protocol/ag-ui /tmp/ag-ui
+      - run: python -m evals.commerce_eval
+      - run: python -m pytest -q tests
+        env: { A2UI_REPO: /tmp/a2ui, AGUI_REPO: /tmp/ag-ui }
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - run: npm ci
+        working-directory: web/angular
+      - run: web/angular/node_modules/.bin/tsc -p web/tsconfig.json && git diff --exit-code server/static/js
+      - run: node --test web/tests/*.mjs
+      - run: npm run build
+        working-directory: web/angular
+
+  flutter:
+    runs-on: ubuntu-latest
+    defaults:
+      run: { working-directory: mobile }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable }
+      - run: flutter create --platforms=android,ios --org dev.geoagents . && flutter pub get
+      - run: flutter analyze
+      - run: flutter test test/agui_test.dart
+      - run: flutter build apk --debug
+
+  infra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform -chdir=infra/starter init -backend=false && terraform -chdir=infra/starter validate
+      - run: terraform -chdir=infra init -backend=false && terraform -chdir=infra validate
+
+  agent-eval:
+    runs-on: ubuntu-latest
+    env:
+      GOOGLE_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEO_AGENT_DEMO: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - if: env.GOOGLE_API_KEY != ''
+        run: |
+          set -eo pipefail
+          pip install -r requirements.txt "google-adk[eval]"
+          adk eval geo_agent evals/geo.evalset.json --config_file_path=evals/test_config.json --print_detailed_results | tee eval.log
+          grep -q "Tests passed" eval.log
+          ! grep -qE "Tests failed: [1-9]" eval.log
+      - if: always() && env.GOOGLE_API_KEY != ''
+        uses: actions/upload-artifact@v4
+        with: { name: eval-log, path: eval.log }

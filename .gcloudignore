@@ -1,0 +1,16 @@
+.git
+.venv
+.env
+**/.env
+outputs
+**/__pycache__
+**/.adk
+web/angular/node_modules
+web/angular/.angular
+mobile
+
+**/*.auto.tfvars
+**/terraform.tfvars
+**/*.tfplan
+**/.terraform/
+**/*.tfstate*

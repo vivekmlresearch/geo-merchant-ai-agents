@@ -1,0 +1,35 @@
+:root{color-scheme:light;--bg:#f6f7fb;--card:white;--line:#dce2ee;--text:#172442;--muted:#566887;--blue:#5647da;--green:#117966}
+body,body.mv-page{background:#f6f7fb;color:#172442;font:15px/1.5 "Segoe UI",system-ui,sans-serif;margin:0}
+body .mvbar .mv-links{gap:15px}
+body .mvbar .mv-wrap{max-width:1360px}
+body .mvbar .mv-links a{white-space:nowrap}
+.hub,.lab-link{width:94%;max-width:1180px;margin:32px auto}
+.lab-link{margin:16px auto 0}
+.hub *{box-sizing:border-box}
+.hub h1,body main>h1,.hero{color:#172442;background:none;font-size:clamp(28px,4vw,38px);letter-spacing:-1.3px;margin:0 0 6px}
+.hub h2{margin:32px 0 14px;letter-spacing:-.5px;font-size:22px}
+.hub h3{margin:4px 0;font-size:20px}
+.hub p{color:#566887;margin:6px 0 16px}
+.hub small{color:#5646bd;font-weight:600}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:15px}
+.hub article{background:white;border:1px solid #dce2ee;border-radius:16px;padding:20px;overflow-wrap:anywhere}
+.hub article p:last-child{margin-bottom:0}
+.hub details{padding:12px 0;border-top:1px solid #e3e7ef}
+.hub summary{cursor:pointer;font-weight:600}
+.hub-actions{display:flex;gap:10px;margin:0 0 14px}
+article .hub-actions{margin:0}
+.hub button,main form button:not(.chip){cursor:pointer;background:#5748db;color:white;border:0;border-radius:10px;font:600 14px "Segoe UI",sans-serif;padding:11px 16px}
+.hub button:hover{background:#4433bc}
+.hub-actions button+button,.hub article button{background:#f1efff;color:#493ac3}
+.hub article button:hover,.hub-actions button+button:hover{background:#e1dcff}
+.hub input,.hub select{color:#172442;background:white;border:1px solid #ccd5e8;padding:12px;border-radius:10px;width:min(100%,540px);font:inherit}
+.hub .enabled{color:#087561}
+.hub .enabled:before{content:"● ";font-size:12px}
+main a,.lab-link a,#availability,.business-list a{color:#5040c5}
+main input:not([type=submit]),main textarea{color:#172442}
+main .map{background:#edf0fa}
+main .error{color:#af3029}
+main .result{background:#f0eeff;color:#172442}
+main .result p,main .result #metrics div{color:#566887;border-color:#d8d4f6}
+main .result #metrics strong{color:#172442}
+@media(max-width:1290px){body .mvbar .mv-wrap{padding-top:12px;gap:4px}body .mvbar .mv-links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}body .mvbar .mv-links a{padding:12px 0}}

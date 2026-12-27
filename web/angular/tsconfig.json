@@ -1,0 +1,4 @@
+{"compilerOptions": {"target": "es2022", "module": "es2022", "moduleResolution": "bundler", "lib": ["es2022", "dom", "dom.iterable"],
+ "strict": true, "skipLibCheck": true, "outDir": "dist/tsc", "types": []},
+ "angularCompilerOptions": {"strictTemplates": true},
+ "files": ["src/main.ts"], "include": ["src/**/*.ts", "../core/*.ts"]}

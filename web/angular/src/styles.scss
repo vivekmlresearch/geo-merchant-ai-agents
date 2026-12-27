@@ -1,0 +1,26 @@
+@use '@angular/material' as mat;
+
+html {
+  color-scheme: dark;
+  @include mat.theme((color: mat.$azure-palette, typography: Roboto, density: 0));
+}
+geo-root { display: contents; }
+#form { align-items: center; }
+#form mat-form-field { flex: 1; }
+a2ui-surface { display: block; }
+.stat { flex: 1 1 120px; display: block; }
+.bars, geo-map-node, geo-trace { display: block; }
+ol.trace { border: 0; }
+/* A2UI basic components are Web Components; theme them through their CSS variables. */
+a2ui-surface {
+  --a2ui-color-surface: #141b30;
+  --a2ui-color-on-surface: #e8ecf7;
+  --a2ui-color-on-background: #e8ecf7;
+  --a2ui-color-border: #26304d;
+  --a2ui-color-primary: #4c8df6;
+  --a2ui-button-background: transparent;
+  --a2ui-button-border: 1px solid #26304d;
+  --a2ui-button-border-radius: 99px;
+  --a2ui-button-margin: 0;
+}
+a2ui-basic-row { flex-wrap: wrap !important; }

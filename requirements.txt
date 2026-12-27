@@ -1,0 +1,6 @@
+google-adk>=2.17,<3
+google-genai>=3.2
+google-cloud-bigquery
+google-cloud-storage
+google-cloud-discoveryengine
+pytest

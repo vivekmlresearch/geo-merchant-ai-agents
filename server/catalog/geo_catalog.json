@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/vivekmlresearch/geo-agents-adk/catalogs/geo/v1/catalog.json",
+  "protocolVersion": "1.0",
+  "title": "Geo Agents catalog",
+  "description": "Components a geo answer can be built from.",
+  "catalogId": "https://github.com/vivekmlresearch/geo-agents-adk/catalogs/geo/v1/catalog.json",
+  "components": {
+    "Column": {"type": "object", "properties": {"component": {"const": "Column"}, "children": {"type": "array", "items": {"type": "string"}}}, "required": ["component", "children"]},
+    "Row": {"type": "object", "properties": {"component": {"const": "Row"}, "children": {"type": "array", "items": {"type": "string"}}}, "required": ["component", "children"]},
+    "Text": {"type": "object", "properties": {"component": {"const": "Text"}, "text": {"type": ["string", "object"]}, "variant": {"enum": ["caption", "body"]}}, "required": ["component", "text"]},
+    "Button": {"type": "object", "properties": {"component": {"const": "Button"}, "child": {"type": "string"}, "action": {"type": "object"}}, "required": ["component", "child", "action"]},
+    "StatTile": {"type": "object", "properties": {"component": {"const": "StatTile"}, "label": {"type": "string"}, "value": {"type": ["string", "number", "object"]}}, "required": ["component", "label", "value"]},
+    "BarList": {"type": "object", "properties": {"component": {"const": "BarList"}, "title": {"type": "string"}, "items": {"type": "object"}}, "required": ["component", "title", "items"]},
+    "GeoMap": {"type": "object", "properties": {"component": {"const": "GeoMap"}, "layers": {"type": "object"}}, "required": ["component", "layers"]},
+    "TraceList": {"type": "object", "properties": {"component": {"const": "TraceList"}, "steps": {"type": "object"}}, "required": ["component", "steps"]}
+  }
+}

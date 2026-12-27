@@ -1,0 +1,5 @@
+-r requirements-server.txt
+jax[cpu]==0.6.2
+orbax-checkpoint==0.11.13
+flax==0.10.7
+ortools>=9.12,<9.15

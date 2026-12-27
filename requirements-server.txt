@@ -1,0 +1,14 @@
+-r requirements.txt
+stripe>=12,<15
+google-cloud-firestore>=2.16,<3
+httpx>=0.28,<1
+google-auth[requests]
+fastapi
+uvicorn[standard]
+python-multipart
+redis>=5
+opentelemetry-exporter-otlp-proto-http
+opentelemetry-exporter-gcp-logging
+firebase-admin>=6,<8
+a2a-sdk[http-server]>=1.0,<2
+mcp>=1,<2

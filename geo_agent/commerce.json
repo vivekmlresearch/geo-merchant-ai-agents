@@ -1,0 +1,102 @@
+{
+  "ceo": {
+    "name": "CEO",
+    "words": "strategy priorities growth decision",
+    "partner": "cfo"
+  },
+  "cfo": {
+    "name": "CFO",
+    "words": "profit margin roi cash profitability",
+    "partner": "pricing"
+  },
+  "location": {
+    "name": "Location",
+    "words": "location site neighborhood rent expansion",
+    "partner": "competitor"
+  },
+  "competitor": {
+    "name": "Competitor",
+    "words": "competition competitors rival benchmark",
+    "partner": "location"
+  },
+  "demand": {
+    "name": "Demand",
+    "words": "forecast demand units seasonality",
+    "partner": "inventory"
+  },
+  "pricing": {
+    "name": "Pricing",
+    "words": "price discount markup pricing",
+    "partner": "cfo"
+  },
+  "inventory": {
+    "name": "Inventory",
+    "words": "stock reorder inventory replenish",
+    "partner": "demand"
+  },
+  "logistics": {
+    "name": "Logistics",
+    "words": "logistics delivery fleet dispatch transport",
+    "partner": "supply-chain"
+  },
+  "supply-chain": {
+    "name": "Supply Chain",
+    "words": "supplier warehouse sourcing procurement lead",
+    "partner": "inventory"
+  },
+  "marketing": {
+    "name": "Marketing",
+    "words": "campaign advertising promotion conversion marketing",
+    "partner": "customer"
+  },
+  "customer": {
+    "name": "Customer",
+    "words": "customer customers retention segment loyalty repeat shoppers feedback satisfaction",
+    "partner": "marketing"
+  },
+  "research": {
+    "name": "Research",
+    "words": "research opportunity trends evidence",
+    "partner": "competitor"
+  },
+  "risk": {
+    "name": "Risk",
+    "words": "risk disruption downside uncertainty",
+    "partner": "simulation"
+  },
+  "digital-commerce": {
+    "name": "Digital Commerce",
+    "words": "catalog sku online ecommerce product",
+    "partner": "storefront"
+  },
+  "storefront": {
+    "name": "Storefront",
+    "words": "storefront signage entrance visibility facade",
+    "partner": "digital-commerce"
+  },
+  "negotiation": {
+    "name": "Negotiation",
+    "words": "negotiation terms negotiate quote",
+    "partner": "supply-chain"
+  },
+  "simulation": {
+    "name": "Simulation",
+    "words": "scenario simulate counterfactual what-if",
+    "partner": "risk"
+  },
+  "evaluation": {
+    "name": "Evaluation",
+    "words": "evaluation accuracy reliability rubric test",
+    "partner": "governance"
+  },
+  "governance": {
+    "name": "Governance",
+    "words": "privacy compliance governance permission security",
+    "partner": "evaluation"
+  },
+  "optimization": {
+    "name": "Optimization",
+    "words": "optimization optimize allocation improve budget",
+    "partner": "cfo"
+  }
+}
