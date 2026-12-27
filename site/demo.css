@@ -1,0 +1,8 @@
+html body .demo-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;background:var(--wash);color:var(--ink);border-radius:16px;padding:10px 18px;margin:0 0 20px;font-size:14px}
+html body .demo-bar span{flex:1 1 300px;color:var(--ink)}
+html body main .demo-bar :is(a,button){color:var(--accent);background:none;border:0;padding:4px 0;margin:0;font:600 14px Merchant,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;width:auto;min-height:0;box-shadow:none}
+html body .demo-run{width:min(94vw,680px);box-sizing:border-box;border:1px solid var(--edge);border-radius:22px;background:var(--surface);color:var(--ink);padding:26px}
+.demo-run::backdrop{background:#081b3e66}
+.demo-run h2{margin:0 0 8px;font-size:22px}.demo-run a{color:var(--accent)}
+.demo-run pre{overflow:auto;background:var(--paper);border-radius:12px;padding:14px;font:13px/1.7 ui-monospace,Consolas,monospace}
+.demo-run button{background:var(--accent);color:var(--surface);border:0;border-radius:24px;padding:10px 22px;font:600 15px Merchant,system-ui,sans-serif;cursor:pointer}

@@ -24,14 +24,14 @@ export function icon(d){
  const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');
  s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.classList.add('glyph');p.setAttribute('d',d);s.append(p);return s
 }
-const mode=nav.querySelector('#mode');
+const mode=nav.querySelector('#mode'),logout=nav.querySelector('#logout');
 nav.replaceChildren();nav.setAttribute('role','navigation');nav.setAttribute('aria-label','Main');
 const here=location.pathname.replace('/index.html','/');
 pages.forEach(([href,label,d,tag],i)=>{
  if([0,4,9].includes(i))nav.append(make('small',({0:'Business',4:'Intelligence',9:'Oversight'})[i]));
  const a=link(href,label);a.prepend(icon(d));if(tag)a.append(make('b',tag,'nav-tag'));if(href===here)a.setAttribute('aria-current','page');nav.append(a)
 });
-if(mode)nav.append(mode);
+for(const kept of [mode,logout])if(kept)nav.append(kept);
 const command=make('button','Search or ask Merchant AI…','command');
 command.prepend(icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l7 7'));command.append(make('kbd','Ctrl K'));
 command.setAttribute('aria-label','Search or ask Merchant AI');
