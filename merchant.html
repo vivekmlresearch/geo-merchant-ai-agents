@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/geo-merchant-ai-agents/icon-192.png"><link rel="stylesheet" href="/geo-merchant-ai-agents/demo.css"><script src="/geo-merchant-ai-agents/demo.js"></script><title>Workspace | Merchant AI</title>
+<link rel="stylesheet" href="/geo-merchant-ai-agents/merchant.css">
+</head><body>
+<div class="mvbar"><div class="mv-wrap"><a href="/geo-merchant-ai-agents/" class="mv-brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5749df"/><path d="m7 13 11-6 11 6-11 6z" fill="white"/><path d="m7 18 11 6 11-6M7 23l11 6 11-6" stroke="#ddd9ff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Merchant <span>AI</span></a><div class="mv-links"><a href="/geo-merchant-ai-agents/">Overview</a><a href="/geo-merchant-ai-agents/merchant.html" aria-current="page">Workspace</a><a href="/geo-merchant-ai-agents/twin.html">Decision lab</a><a href="/geo-merchant-ai-agents/cities.html">Maps</a><a href="/geo-merchant-ai-agents/chat.html">Chat</a><a href="/geo-merchant-ai-agents/activity.html">AI traceability</a><a href="/geo-merchant-ai-agents/live.html">Live operations</a><a href="/geo-merchant-ai-agents/about.html">About tech stack</a><button id="logout" hidden>Sign out</button></div><div class="mv-run" title="Run all 20 agents on saved data"><button id="mv-execute" type="button">Execute</button><span>20 agents</span></div></div></div>
+<main><h1>Merchant workspace</h1><p>Start with your listing, then record a day of views, calls, visits and sales. <a href="/geo-merchant-ai-agents/live.html">Explore isolated scenarios</a></p><div id="notice" role="status">Checking sign-in…</div>
+<form id="auth" hidden><h1>Merchant sign-in</h1>
+<label>Email<input name="email" type="email" autocomplete="email" required></label>
+<label>Password<input name="password" type="password" minlength="8" autocomplete="current-password" required></label>
+<button>Sign in</button><button value="register" class="alt">Create account</button>
+<button value="reset" class="alt" formnovalidate>Reset password</button></form>
+<div id="desk" hidden><a hidden id="latest"></a>
+<div class="intro"><div><small>MERCHANT WORKSPACE</small><h1 id="title">Your business</h1><div id="account"></div></div><a class="tag" id="plan" href="#billing"></a></div>
+<nav class="tabs"><a href="#performance">Performance</a><a href="#listing">Listing</a><a href="#market">Locations</a><a href="#reviews">Reviews</a><a href="#catalog">Catalog</a><a href="#billing">Billing</a></nav>
+<section id="performance"><div class="heading"><h2>Performance</h2><small>Merchant entries · last 90 recorded days</small></div>
+<div id="kpis"></div><div id="trend"></div>
+<details><summary>Record or update a day</summary><form id="metrics" class="row">
+<label>Date<input name="day" type="date" required></label>
+<label>Profile views<input name="views" type="number" min="0" required></label>
+<label>Calls<input name="calls" type="number" min="0" required></label>
+<label>Visits<input name="visits" type="number" min="0" required></label><label>Units sold<input type="number" name="units" min="0"></label><button>Save day</button></form></details>
+<details><summary>View history</summary><table><thead><tr><th>Date</th><th>Views</th><th>Calls</th><th>Visits</th><th>Units</th></tr></thead><tbody id="history"></tbody></table></details></section>
+<div class="grid"><section id="listing"><small>01 / LOCAL DETAILS</small><h2>Business listing</h2><form id="profile">
+<label>Business name<input name="name" maxlength="100" required></label>
+<label>Category<input name="category" placeholder="Bakery" required></label>
+<label>Neighborhood, city and country<input name="area" required></label>
+<label>Phone<input name="phone" type="tel"></label><label>Website<input name="website" placeholder="https://" type="url"></label>
+<label>Opening hours<input name="hours"></label><button>Save workspace details</button></form><p id="missing"></p></section>
+<section id="market"><small>02 / MARKET RESEARCH</small><h2>Compare locations</h2>
+<p>Find competitors in two areas. Google Maps returns up to ten ranked matches per area. Coverage varies. Counts alone cannot establish demand.</p>
+<a href="/geo-merchant-ai-agents/twin.html#competitor">Compare a competitor quote in the decision lab</a><form id="compare"><label>Business category<input required name="category"></label>
+<label>Current area<input required name="first"></label><label>Potential expansion area<input required name="second"></label>
+<button>Compare on Google Maps</button></form><div id="places"></div></section>
+<section><small>03 / CONNECTED LISTING</small><h2>Google Business Profile</h2><p>Read your managed listing and up to 50 recently updated reviews. No changes will be published.</p>
+<form id="google"><label>Account ID<input required name="account" pattern="[0-9]+"></label>
+<label>Location ID<input required name="location" pattern="[0-9]+"></label><button>Authorize and audit</button></form>
+<p id="audit"></p><a href="https://business.google.com/" rel="noopener" target="_blank">Manage listing on Google</a></section>
+<section id="reviews"><small>04 / CUSTOMER EXPERIENCE</small><h2>Review themes</h2>
+<p>Paste feedback you have permission to analyze, one review per line. English keyword counts indicate possible concerns, not sentiment.</p>
+<textarea id="comments" rows="6" placeholder="Paste review text without personal details"></textarea>
+<button id="analyze">Check themes</button><p id="themes"></p>
+</section></div>
+<section id="catalog"><small>CATALOG QUALITY</small><h2>Digital commerce</h2>
+<p>Check a processed Merchant API JSON export locally for missing catalog fields and reported issues. The file stays in this browser.</p>
+<form id="catalogFile"><label>JSON export<input type="file" accept=".json,application/json" required name="file"></label><button>Audit local file</button></form>
+<form id="catalogApi" hidden><label>Merchant Center ID<input name="account" pattern="[0-9]+" required></label><button>Authorize and check up to 100 products</button></form>
+<p id="catalogResult" role="status"></p>
+<button type="button" id="saveCounts" hidden>Save only counts for the agents</button></section>
+<section><small>05 / NEXT STEPS</small><h2>AI recommendations</h2>
+<p>Gemini receives missing field names, up to seven daily entries and keyword counts from pasted reviews. Raw comments stay out of the AI request.</p>
+<button id="ai">Prioritize actions</button><div id="actions"></div></section>
+<section id="billing"><small>06 / SUBSCRIPTION</small><h2>Plan and payments</h2><p id="status"></p>
+<button id="checkout">View plan & subscribe</button> <button class="alt" id="portal">Manage billing</button>
+<p>Review price and renewal terms in Stripe Checkout. Manage invoices, payment methods and cancellations in the billing portal.</p></section>
+</div></main><script type="module" src="/geo-merchant-ai-agents/merchant.js"></script><link rel="stylesheet" href="/geo-merchant-ai-agents/operations.css"><link rel="stylesheet" href="/geo-merchant-ai-agents/light.css"><link rel="stylesheet" href="/geo-merchant-ai-agents/expressive.css"><script type="module" src="/geo-merchant-ai-agents/shell.js"></script><script type="module" src="/geo-merchant-ai-agents/operations.js"></script></body></html>

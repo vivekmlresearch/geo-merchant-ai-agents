@@ -1,143 +1,38 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Geo Merchant AI Agents</title>
-<meta name="description" content="AI agents for local merchants and maps, built with Google ADK. Watch each agent, tool call and handoff as it happens.">
-<link rel="canonical" href="https://vivekmlresearch.github.io/geo-merchant-ai-agents/">
-<meta property="og:title" content="Geo Merchant AI Agents">
-<meta property="og:description" content="AI agents for local merchants and maps, built with Google ADK. Watch each agent, tool call and handoff as it happens.">
-<meta property="og:url" content="https://vivekmlresearch.github.io/geo-merchant-ai-agents/">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23125ac5'/%3E%3Cpath d='M12 5l7 4-7 4-7-4zM5 13l7 4 7-4' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
-<style>
-:root{--paper:#f4f7fc;--surface:#fff;--ink:#18263a;--sub:#506079;--edge:#d5dfec;--line:#8b9ab0;--accent:#125ac5;--wash:#e3efff;--used:#106b30;--on:#fff;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--paper:#0e1521;--surface:#182232;--ink:#e5edf9;--sub:#b4c3da;--edge:#33435c;--line:#7488a6;--accent:#a4c9ff;--wash:#213d65;--used:#7fdc9c;--on:#0b1a2c}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,"Segoe UI",Roboto,sans-serif}
-.w{width:min(1160px,100% - 40px);margin:auto}
-header .w{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0}
-header b{font-size:18px}
-a{color:var(--accent);text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-h1{font-size:clamp(34px,5vw,56px);line-height:1.06;letter-spacing:-.03em;margin:0 0 18px;max-width:17ch;text-wrap:balance}
-h2{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:0 0 10px}
-h3{font-size:18px;margin:0 0 4px}
-p{margin:0 0 16px;max-width:66ch}
-.lead{font-size:20px;color:var(--sub)}
-.hero{padding:44px 0 32px}
-.go{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
-.btn{background:var(--accent);color:var(--on);text-decoration:none;font-weight:600;padding:12px 22px;border-radius:28px}
-.card{background:var(--surface);border:1px solid var(--edge);border-radius:22px}
-.ask{display:flex;flex-wrap:wrap;gap:8px;padding:18px 20px;border-bottom:1px solid var(--edge)}
-.ask button{font:inherit;font-size:15px;color:var(--accent);background:var(--wash);border:2px solid transparent;border-radius:20px;padding:7px 14px;cursor:pointer;text-align:left}
-.ask button[aria-pressed=true]{border-color:var(--accent)}
-.replay{display:grid;grid-template-columns:minmax(0,1fr) 330px}
-.graph{padding:26px 20px;font-size:13px}
-.node{display:block;width:100%;text-align:center;padding:7px 6px;border:1.5px solid var(--line);border-radius:18px;background:var(--surface);overflow-wrap:anywhere;line-height:1.3;transition:background .25s,color .25s}
-.tool{border-style:dashed;border-radius:8px;margin-top:10px}
-.used{background:var(--used);border-color:var(--used);border-style:solid;color:var(--on)}
-.now{background:var(--accent);border-color:var(--accent);border-style:solid;color:var(--on);box-shadow:0 0 0 4px var(--wash)}
-.root{width:150px;margin:0 auto;font-weight:600}
-.stem{width:2px;height:22px;background:var(--edge);margin:auto}
-.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.col{position:relative;padding:20px 7px 0}
-.col:before{content:"";position:absolute;top:0;left:0;right:0;border-top:2px solid var(--edge)}
-.col:first-child:before{left:50%}.col:last-child:before{right:50%}
-.col:after{content:"";position:absolute;top:0;left:50%;height:20px;border-left:2px solid var(--edge)}
-.col .agent{font-weight:600}
-.log{border-left:1px solid var(--edge);padding:20px;font-size:14px;min-height:400px}
-.log ol{list-style:none;margin:10px 0 0;padding:0}
-.log li{padding:7px 0;border-top:1px solid var(--edge);overflow-wrap:anywhere}
-.log li small{display:block;color:var(--sub);font-size:13px}
-.note{font-size:15px;color:var(--sub);margin:12px 4px 0}
-section{padding:44px 0}
-.teams{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;margin-top:22px}
-dl{margin:0}dt{font-weight:600;margin-top:14px}dd{margin:0;color:var(--sub)}
-figure{margin:28px 0 0}
-figure img{display:block;width:100%;height:auto;border-radius:22px;border:1px solid var(--edge)}
-figcaption{margin-top:12px;color:var(--sub);max-width:70ch}figcaption b{color:var(--ink)}
-pre{background:var(--surface);border:1px solid var(--edge);border-radius:16px;padding:18px 20px;overflow:auto;font:15px/1.7 ui-monospace,Consolas,monospace;margin:18px 0}
-li{margin-bottom:8px}
-footer{border-top:1px solid var(--edge);padding:26px 0 40px;color:var(--sub);font-size:15px}
-@media(max-width:900px){.replay{grid-template-columns:1fr}.log{border-left:0;border-top:1px solid var(--edge)}.teams{grid-template-columns:1fr}}
-@media(max-width:620px){.graph{padding:20px 12px}.cols{grid-template-columns:1fr 1fr;row-gap:22px}.col:before,.col:after,.stem{display:none}.col{padding-top:0}.root{margin-bottom:18px}.hero{padding-top:24px}section{padding:32px 0}}
-@media(prefers-reduced-motion:reduce){.node{transition:none}}
-</style>
-</head>
-<body>
-<header><div class="w"><b>Geo Merchant AI Agents</b><a href="https://github.com/vivekmlresearch/geo-merchant-ai-agents">GitHub</a></div></header>
-<main>
-<div class="w hero">
-<h1>AI agents for local business, with every step visible</h1>
-<p class="lead">One team answers questions about places, traffic and streets. The other helps a merchant decide on price, stock and marketing. Both are built with Google's Agent Development Kit (ADK).</p>
-<div class="go"><a class="btn" href="https://github.com/vivekmlresearch/geo-merchant-ai-agents">View the code</a><a href="#run">Run it on your computer</a></div>
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/geo-merchant-ai-agents/icon-192.png"><link rel="stylesheet" href="/geo-merchant-ai-agents/demo.css"><script src="/geo-merchant-ai-agents/demo.js"></script><meta name="description" content="AI agents for local merchants and maps. Watch every agent, tool call and handoff."><meta property="og:title" content="Merchant AI"><meta property="og:description" content="AI agents for local merchants and maps. Watch every agent, tool call and handoff."><title>Merchant AI · Overview</title><link rel="stylesheet" href="/geo-merchant-ai-agents/home.css">
+</head><body>
+<div class="mvbar"><div class="mv-wrap"><a href="/geo-merchant-ai-agents/" class="mv-brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5749df"/><path d="m7 13 11-6 11 6-11 6z" fill="white"/><path d="m7 18 11 6 11-6M7 23l11 6 11-6" stroke="#ddd9ff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Merchant <span>AI</span></a><div class="mv-links"><a href="/geo-merchant-ai-agents/" aria-current="page">Overview</a><a href="/geo-merchant-ai-agents/merchant.html">Workspace</a><a href="/geo-merchant-ai-agents/twin.html">Decision lab</a><a href="/geo-merchant-ai-agents/cities.html">Maps</a><a href="/geo-merchant-ai-agents/chat.html">Chat</a><a href="/geo-merchant-ai-agents/activity.html">AI traceability</a><a href="/geo-merchant-ai-agents/live.html">Live operations</a><a href="/geo-merchant-ai-agents/about.html">About tech stack</a><span id="mode"></span></div><div class="mv-run" title="Run all 20 agents on saved data"><button id="mv-execute" type="button">Execute</button><span>20 agents</span></div></div></div>
+<main class="wrap">
+<div class="intro"><div><h1 id="title">Control tower</h1><p>Monitor locations, inventory and agent decisions. <a href="/geo-merchant-ai-agents/live.html">Manage continuous reviews &rarr;</a></p></div>
+<a class="primary" href="/geo-merchant-ai-agents/chat.html"><svg viewBox="0 0 24 24"><path d="M10 4Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 4ZM19 2v6m-3-3h6"/></svg>Ask your agents</a></div>
+<div class="studio" data-view="portfolio"><md-linear-progress indeterminate aria-label="Loading portfolio"></md-linear-progress></div><script type="module" src="/geo-merchant-ai-agents/studio.js"></script><div class="layout"><div class="left">
+<div class="sectionTitle"><h2>Your digital twin</h2><a href="/geo-merchant-ai-agents/twin.html#vision">Product vision ↗</a></div>
+<div id="grid">
+<a href="/geo-merchant-ai-agents/merchant.html#listing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v9h16v-9M3 8l2-5h14l2 5v2a3 3 0 0 1-4.5 2.6A3 3 0 0 1 12 12a3 3 0 0 1-4.5.6A3 3 0 0 1 3 10ZM3 8h18M9 21v-5h6v5"/></svg>Physical stores</a>
+<a href="/geo-merchant-ai-agents/merchant.html#performance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-2a5 5 0 0 0-10 0v2M22 21v-2a5 5 0 0 0-7-4.6M10.5 7a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0M15 3.7a3.5 3.5 0 1 1 0 6.6"/></svg>Customer demand</a>
+<a href="/geo-merchant-ai-agents/twin.html#inventory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>Inventory</a>
+<a href="/geo-merchant-ai-agents/twin.html#supply-chain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17V5h12v12H8M14 9h4l4 5v3h-2M14 17h2M6 15a2.5 2.5 0 1 0 .01 0M18 15a2.5 2.5 0 1 0 .01 0M2 17h1"/></svg>Supply chain</a>
+<a href="/geo-merchant-ai-agents/twin.html#cfo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-4m6 4v-8m6 8v-5m6 5V9M3 11l6-6 5 4 7-7m-6 0h6v6"/></svg>Profitability</a>
+<a href="/geo-merchant-ai-agents/cities.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/></svg>Geospatial intelligence</a>
+<a href="/geo-merchant-ai-agents/merchant.html#catalog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 13h11l3-9H6M9 19a1.5 1.5 0 1 0 .01 0M18 19a1.5 1.5 0 1 0 .01 0"/></svg>Digital commerce</a>
+<a href="/geo-merchant-ai-agents/merchant.html#market"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 12a9.5 9.5 0 1 1-19 0a9.5 9.5 0 1 1 19 0M17.5 12a5.5 5.5 0 1 1-11 0a5.5 5.5 0 1 1 11 0M13 12a1 1 0 1 1-2 0a1 1 0 1 1 2 0"/></svg>Competitor intelligence</a>
+<a href="/geo-merchant-ai-agents/twin.html#simulation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-1-4-7-3-7 2-4 1-4 7-1 8-1 6 6 9 8 4 2 5 9 2 8-4 3-1 3-7-1-8 0-5-6-6-7-2v14M5 7l3 2m11-2-3 2M4 15l4-2m12 2-4-2M8 17l4-2 4 2"/></svg>Future scenarios</a>
 </div>
-<div class="w">
-<div class="card">
-<div class="ask" id="ask" role="group" aria-label="Example questions"></div>
-<div class="replay"><div class="graph" id="graph"></div><div class="log"><b>Events</b><ol id="log" aria-live="polite"></ol></div></div>
-</div>
-<p class="note">Scripted example of the Agent flow page. Pick a question to replay it. No AI model runs on this website. Blue is working now, green has been used.</p>
-</div>
-
-<section class="w">
-<h2>Two agent teams</h2>
-<div class="teams">
-<div><h3>Geo agents</h3><p>A router reads the question and hands it to the right specialist. These agents use Gemini and Google Maps data.</p>
-<dl><dt>Places</dt><dd>Where shops, restaurants and other places cluster.</dd><dt>Roads</dt><dd>Congestion, bottlenecks and reliability.</dd><dt>Imagery</dt><dd>Utility poles, road signs and other street assets.</dd><dt>Reach</dt><dd>What is reachable in a given travel time, store sites and delivery plans.</dd></dl></div>
-<div><h3>Merchant team</h3><p>Twenty specialists review one merchant's records. They follow written rules and run locally without an AI model by default.</p>
-<dl><dt>Money</dt><dd>Pricing, finance, risk and negotiation.</dd><dt>Supply</dt><dd>Demand, inventory, logistics and supply chain.</dd><dt>Growth</dt><dd>Marketing, customers, competitors, location and storefront.</dd><dt>Oversight</dt><dd>Evaluation, governance and a CEO agent that sums up.</dd></dl></div>
-</div>
+<section class="box pulse"><div class="row"><h2>Daily performance</h2><a href="/geo-merchant-ai-agents/merchant.html#performance">View history →</a></div><div id="stats"></div><p id="day">Add a day in your workspace to start tracking.</p></section>
+</div><aside>
+<section class="idea"><div class="row"><span class="badge">✦ &nbsp;Customer Agent</span><button id="next">Get ideas →</button></div>
+<svg class="art" viewBox="0 0 166 100" aria-hidden="true">
+<ellipse cx="82" cy="87" rx="57" ry="6" fill="#ddd8fc"/>
+<g transform="rotate(-10 60 50)"><path d="M26 37q0-12 12-12h45q12 0 12 12v23q0 12-12 12H58L42 84V72h-4q-12 0-12-12Z" fill="#8473ea"/><path d="M40 44h35M40 54h20" stroke="white" stroke-width="4" stroke-linecap="round"/></g>
+<g transform="rotate(8 104 50)"><path d="M72 37q0-13 13-13h41q13 0 13 13v25q0 13-13 13h-4v11l-15-11H85q-13 0-13-13Z" fill="#fff" stroke="#b6aafa" stroke-width="2"/><path d="M106 37Q108 47 119 49Q108 51 106 62Q104 51 93 49Q104 47 106 37" fill="#594ada"/></g>
+<path d="M57 6v12m-6-6h12m81 1v10m-5-5h10M18 63v8m-4-4h8" stroke="#7361d8" stroke-width="2.6" stroke-linecap="round"/></svg>
+<div id="proposal" aria-live="polite"><h2>What would help your customers?</h2><p>Get practical experiments based on your listing, visits and goals. Each idea comes with a way to measure it.</p></div>
+<div class="row"><a id="action" href="/geo-merchant-ai-agents/merchant.html#reviews">Explore feedback →</a><span id="count"></span></div>
 </section>
-
-<section class="w">
-<h2>See what the agents did</h2>
-<p>These screens come from the app, running with simulated merchants.</p>
-<figure><img src="agent-map.webp" width="1112" height="558" loading="lazy" alt="Agent map with the CEO agent in the centre, 19 specialists around it, and details for the Pricing agent on the right"><figcaption><b>Agent map.</b> Select an agent to see its last result, timing, source and recent activity.</figcaption></figure>
-<figure><img src="agent-metrics.webp" width="1112" height="645" loading="lazy" alt="Radar chart of 20 agent metrics beside a list of failed prompt injection cases"><figcaption><b>Agent metrics.</b> Twenty quality measures, with the failed cases behind each score. In this test run 13 of the 18 measured metrics scored 85 or higher. Prompt injection resistance was the weakest, at 40.</figcaption></figure>
-</section>
-
-<section class="w" id="run">
-<h2>Run it on your computer</h2>
-<p>You need Git and Python 3.12. These commands are for Windows PowerShell. The merchant team works without a cloud account.</p>
-<pre tabindex="0"><code>git clone https://github.com/vivekmlresearch/geo-merchant-ai-agents.git
-cd geo-merchant-ai-agents
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-local.txt
-.\.venv\Scripts\python.exe scripts/local.py</code></pre>
-<p>Then open <code>http://127.0.0.1:8080/flow.html</code> on the same computer and choose <b>Merchant team</b>.</p>
-<p>The geo agents also need a Google Cloud project with Gemini, and their questions may cost money. The <a href="https://github.com/vivekmlresearch/geo-merchant-ai-agents#8-setup">setup guide</a> explains the settings.</p>
-</section>
+<section class="box"><div class="row"><h2>Agent activity</h2><button data-traces>View all →</button></div>
+<div id="recent">Loading runs…</div></section>
+</aside></div>
+<p id="alert" role="status"></p>
 </main>
-<footer><div class="w">An independent project by <a href="https://github.com/vivekmlresearch">vivekmlresearch</a>. Not an official Google product.</div></footer>
-<script>
-const TEAM={places_agent:['search_places_knowledge','places_density'],roads_agent:['search_roads_knowledge','road_congestion'],imagery_agent:['search_imagery_knowledge','find_assets','inspect_asset'],reach_agent:['reachability','depot_coverage','time_bands','site_scout','plan_dispatch']};
-const RUNS=[
- ['Find utility poles in San Francisco','imagery_agent',['skills','search_imagery_knowledge','find_assets','render_map'],'Lists the poles found and shows them on a map.'],
- ['Where are restaurants densest in central London?','places_agent',['skills','search_places_knowledge','places_density','render_map'],'Ranks the busiest areas and shades them on a map.'],
- ['Which London roads are most congested?','roads_agent',['skills','search_roads_knowledge','road_congestion','render_map'],'Ranks the slowest roads and colours them on a map.'],
- ['What can I reach in 15 minutes on foot from Shoreditch?','reach_agent',['skills','reachability','render_map'],'Gives the reachable area and draws it on a map.']];
-const $=id=>document.getElementById(id),el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n};
-const nodes={},add=(p,k,c,x)=>p.append(nodes[k]=el('div','node '+c,x));
-add($('graph'),'geo_router','root','geo_router');$('graph').append(el('div','stem'));
-const cols=el('div','cols');$('graph').append(cols);
-for(const [a,t] of Object.entries(TEAM)){const c=el('div','col');cols.append(c);add(c,a,'agent',a);for(const x of [...t,'render_map','skills'])add(c,a+x,'tool',x)}
-let timer;
-function play(i){
- clearTimeout(timer);const [q,a,tools,end]=RUNS[i];
- [...$('ask').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- for(const n of Object.values(nodes))n.classList.remove('now','used');$('log').replaceChildren();
- const steps=[['geo_router','geo_router','Reads the question'],[a,'geo_router','Hands over to '+a],...tools.map(t=>[a+t,a,t==='skills'?'Loads its skill instructions':'Calls '+t]),[a,a,end]];
- const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
- const step=n=>{for(const x of Object.values(nodes))if(x.classList.contains('now'))x.classList.replace('now','used');
-  if(n===steps.length)return;const [k,who,text]=steps[n];nodes[k].classList.remove('used');nodes[k].classList.add('now');
-  const li=el('li','',text);li.append(el('small','',who));$('log').append(li);
-  if(still)step(n+1);else timer=setTimeout(step,900,n+1)};
- step(0)}
-RUNS.forEach((r,i)=>{const b=el('button','',r[0]);b.type='button';b.onclick=()=>play(i);$('ask').append(b)});
-play(0);
-</script>
-</body>
-</html>
+<script type="module" src="/geo-merchant-ai-agents/home.js"></script><link rel="stylesheet" href="/geo-merchant-ai-agents/operations.css"><link rel="stylesheet" href="/geo-merchant-ai-agents/light.css"><link rel="stylesheet" href="/geo-merchant-ai-agents/expressive.css"><script type="module" src="/geo-merchant-ai-agents/shell.js"></script><script type="module" src="/geo-merchant-ai-agents/operations.js"></script></body></html>

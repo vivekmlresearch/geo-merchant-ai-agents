@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="/geo-merchant-ai-agents/icon-192.png"><link rel="stylesheet" href="/geo-merchant-ai-agents/demo.css"><script src="/geo-merchant-ai-agents/demo.js"></script><title>Agent chat | Merchant AI</title>
+  <link rel="manifest" href="/geo-merchant-ai-agents/manifest.webmanifest">
+  <link rel="icon" href="/geo-merchant-ai-agents/icon-192.png">
+  <link rel="apple-touch-icon" href="/geo-merchant-ai-agents/icon-192.png">
+  <link rel="stylesheet" href="/geo-merchant-ai-agents/styles.css">
+</head>
+<body>
+  <div class="mvbar"><div class="mv-wrap"><a href="/geo-merchant-ai-agents/" class="mv-brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5749df"/><path d="m7 13 11-6 11 6-11 6z" fill="white"/><path d="m7 18 11 6 11-6M7 23l11 6 11-6" stroke="#ddd9ff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Merchant <span>AI</span></a><div class="mv-links"><a href="/geo-merchant-ai-agents/">Overview</a><a href="/geo-merchant-ai-agents/merchant.html">Workspace</a><a href="/geo-merchant-ai-agents/twin.html">Decision lab</a><a href="/geo-merchant-ai-agents/cities.html">Maps</a><a href="/geo-merchant-ai-agents/chat.html" aria-current="page">Chat</a><a href="/geo-merchant-ai-agents/activity.html">AI traceability</a><a href="/geo-merchant-ai-agents/live.html">Live operations</a><a href="/geo-merchant-ai-agents/about.html">About tech stack</a><button id="about-open" type="button">How it works</button></div><div class="mv-run" title="Run all 20 agents on saved data"><button id="mv-execute" type="button">Execute</button><span>20 agents</span></div></div></div>
+  <main>
+    <section id="welcome">
+      <p class="hero">Ask a city a question.</p>
+      <p>Places, traffic, reach and street assets, answered on a map, with every step explained.</p>
+      <p id="availability" role="status"></p>
+      <div class="row">
+        <button type="button" class="chip" data-ask="Find cafes in Bengaluru, India">Cafes in Bengaluru</button>
+        <button type="button" class="chip" data-ask="Find pharmacies in Nairobi, Kenya">Pharmacies in Nairobi</button>
+        <button type="button" class="chip" data-ask="Where are cafes densest in shoreditch?">Where are the cafes?</button>
+        <button type="button" class="chip" data-ask="Worst traffic bottlenecks in westminster?">Traffic bottlenecks</button>
+        <button type="button" class="chip" data-ask="What is reachable within 15 minutes walking from shoreditch?">15-minute walk</button>
+        <button type="button" class="chip" data-ask="Which areas can shoreditch and canary wharf cover within 20 minutes by bike?">Depot coverage</button>
+        <button type="button" class="chip" data-ask="Compare 5, 10 and 15 minute walks from shoreditch">5/10/15 min</button>
+        <button type="button" class="chip" data-ask="Where should I open a cafe: shoreditch, westminster or canary wharf?">Site Scout</button>
+        <button hidden type="button" class="chip" data-ask="Plan deliveries with 3 vans from shoreditch and canary wharf to 14 stops">Plan deliveries</button>
+        <button type="button" class="chip" data-ask="Find utility pole observations in san francisco">Utility poles</button>
+      </div>
+    </section>
+    <div id="feed"></div>
+  </main>
+  <form id="form">
+    <input id="question" placeholder="Ask about places, traffic or street assets" maxlength="500" aria-label="Question" autocomplete="off">
+    <button id="mic" type="button" class="chip" aria-label="Record a question">Mic</button>
+    <button class="send">Ask</button>
+  </form>
+  <dialog id="about">
+    <h2>What is working behind the screen</h2>
+    <ul id="tech"></ul>
+    <button id="about-close" type="button" class="chip">Close</button>
+  </dialog>
+  <script type="module" src="/geo-merchant-ai-agents/session.js"></script>
+  <script type="module" src="/geo-merchant-ai-agents/js/console/app.js"></script>
+<link rel="stylesheet" href="/geo-merchant-ai-agents/operations.css"><link rel="stylesheet" href="/geo-merchant-ai-agents/light.css"><link rel="stylesheet" href="/geo-merchant-ai-agents/expressive.css"><script type="module" src="/geo-merchant-ai-agents/shell.js"></script><script type="module" src="/geo-merchant-ai-agents/operations.js"></script></body>
+</html>

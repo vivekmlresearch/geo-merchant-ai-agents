@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/geo-merchant-ai-agents/icon-192.png"><link rel="stylesheet" href="/geo-merchant-ai-agents/demo.css"><script src="/geo-merchant-ai-agents/demo.js"></script><title>Merchant AI · Decision lab</title><link rel="stylesheet" href="/geo-merchant-ai-agents/lab.css"></head>
+<body><div class="mvbar"><div class="mv-wrap"><a href="/geo-merchant-ai-agents/" class="mv-brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5749df"/><path d="m7 13 11-6 11 6-11 6z" fill="white"/><path d="m7 18 11 6 11-6M7 23l11 6 11-6" stroke="#ddd9ff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Merchant <span>AI</span></a><div class="mv-links"><a href="/geo-merchant-ai-agents/">Overview</a><a href="/geo-merchant-ai-agents/merchant.html">Workspace</a><a href="/geo-merchant-ai-agents/twin.html" aria-current="page">Decision lab</a><a href="/geo-merchant-ai-agents/cities.html">Maps</a><a href="/geo-merchant-ai-agents/chat.html">Chat</a><a href="/geo-merchant-ai-agents/activity.html">AI traceability</a><a href="/geo-merchant-ai-agents/live.html">Live operations</a><a href="/geo-merchant-ai-agents/about.html">About tech stack</a></div><div class="mv-run" title="Run all 20 agents on saved data"><button id="mv-execute" type="button">Execute</button><span>20 agents</span></div></div></div>
+<main><div class="row"><small>DECISION LAB &nbsp;/&nbsp; COMMERCE DIGITAL TWIN</small><span id="mode" role="status">Checking connection</span></div>
+<h1>Test a business decision.</h1><p>Compare one product over the same period, in one currency. Your assumptions drive the results.</p>
+<div class="columns"><section><h2>Scenario inputs</h2>
+<form id="plan"><label>Decision to explore<input name="question" required minlength="3" maxlength="300" placeholder="Can I lower prices without losing profit?"></label>
+<div class="pair" id="fields"></div><label>Lead specialist<select id="roles" name="focus"><option value="">Choose automatically</option></select></label>
+<button>Run comparison →</button></form><p class="hint">Budget covers variable costs. The proposal can reduce volume to avoid selling below unit cost. Fixed costs still apply.</p></section>
+<div><section class="result"><small>MODELED OPERATING PROFIT</small><h2 id="change">Waiting for inputs</h2>
+<div id="chart" aria-live="polite"><p>Enter your actual baseline and a proposed price and volume to compare outcomes.</p></div>
+<div id="metrics"></div><p id="source"></p></section>
+<section><div class="row"><h2>Specialist review</h2><span id="model">Local</span></div><div id="review">Only relevant specialists run. No customer or listing data is required.</div>
+<button id="approve" hidden>Approve internal target</button><p id="message" role="status"></p></section>
+<section id="target" hidden><h2>Active target</h2><p id="goal"></p><form id="actual"><label>Realized operating profit<input type="number" step=".01" name="actual" required></label><button>Record outcome</button></form></section>
+<section><h2>Demand outlook</h2><p id="forecast">Record daily units sold in your workspace. Forecasts are refreshed in a separate batch.</p></section>
+</div></div>
+<section id="vision"><small>PRODUCT VISION &nbsp;/&nbsp; ONE MILLION MERCHANTS</small><h2>Merchant AI · Autonomous Commerce Digital Twin</h2>
+<p>Connect physical stores and digital commerce so each merchant can test decisions before investing, approve an action, and learn from the outcome. One million merchants is the long-term goal.</p>
+<div id="domains"><span>Physical stores</span><span>Customer demand</span><span>Inventory</span><span>Supply chain</span><span>Profitability</span><span>Geospatial intelligence</span><span>Digital commerce</span><span>Competitor intelligence</span><span>Future scenarios</span></div>
+<p>Observe → forecast → simulate → recommend → approve → measure</p>
+<details><summary>Explore the 20 specialists</summary><div id="directory"></div></details></section></main>
+<script type="module" src="/geo-merchant-ai-agents/lab.js"></script><link rel="stylesheet" href="/geo-merchant-ai-agents/operations.css"><link rel="stylesheet" href="/geo-merchant-ai-agents/light.css"><link rel="stylesheet" href="/geo-merchant-ai-agents/expressive.css"><script type="module" src="/geo-merchant-ai-agents/shell.js"></script><script type="module" src="/geo-merchant-ai-agents/operations.js"></script></body></html>

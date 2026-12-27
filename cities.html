@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/geo-merchant-ai-agents/icon-192.png"><link rel="stylesheet" href="/geo-merchant-ai-agents/demo.css"><script src="/geo-merchant-ai-agents/demo.js"></script><title>Maps and Earth | Merchant AI</title>
+<link rel="stylesheet" href="/geo-merchant-ai-agents/styles.css">
+<style>
+form{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+label{flex:1 1 200px;color:var(--muted)}
+input{display:block;width:100%;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:white;font:inherit}
+form button{align-self:end;padding:14px;border:0;border-radius:14px;background:#86baff;color:#081831;font-weight:bold}
+a{color:#9ec5ff}li{padding:10px;border-bottom:1px solid var(--line)}
+main{padding-top:8vh}#status{color:var(--muted)}
+</style>
+<div class="mvbar"><div class="mv-wrap"><a href="/geo-merchant-ai-agents/" class="mv-brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5749df"/><path d="m7 13 11-6 11 6-11 6z" fill="white"/><path d="m7 18 11 6 11-6M7 23l11 6 11-6" stroke="#ddd9ff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Merchant <span>AI</span></a><div class="mv-links"><a href="/geo-merchant-ai-agents/">Overview</a><a href="/geo-merchant-ai-agents/merchant.html">Workspace</a><a href="/geo-merchant-ai-agents/twin.html">Decision lab</a><a href="/geo-merchant-ai-agents/cities.html" aria-current="page">Maps</a><a href="/geo-merchant-ai-agents/chat.html">Chat</a><a href="/geo-merchant-ai-agents/activity.html">AI traceability</a><a href="/geo-merchant-ai-agents/live.html">Live operations</a><a href="/geo-merchant-ai-agents/about.html">About tech stack</a></div><div class="mv-run" title="Run all 20 agents on saved data"><button id="mv-execute" type="button">Execute</button><span>20 agents</span></div></div></div>
+<main>
+<p class="hero">Explore a city</p>
+<form>
+<label>City or area<input id="city" required pattern=".*\S.*" maxlength="120" placeholder="Bengaluru, India"></label>
+<label>What are you looking for?<input id="term" maxlength="120" placeholder="Cafes, parks, museums"></label>
+<button disabled>Search</button>
+<button type="submit" value="earth">Google Earth 3D</button>
+<button type="submit" value="agent">Ask agent</button>
+</form>
+<p id="status" role="status">Checking Maps configuration…</p>
+<a id="external" hidden target="_blank" rel="noopener noreferrer">Open results in Google Maps ↗</a>
+<div id="canvas" class="map gmap" hidden></div>
+<ol></ol>
+</main>
+<script type="module">
+import {loadGoogleMaps} from '/geo-merchant-ai-agents/js/core/map.js';
+const $ = selector => document.querySelector(selector);
+const status = $('#status'), button = $('form button'), canvas = $('#canvas'), link = $('#external');
+const key = await fetch('/config').then(r=>r.json()).then(c=>c.maps_key?.trim()).catch(()=>'');
+button.textContent = key ? 'Search map' : 'Open Google Maps ↗';
+status.textContent = key ? 'Search for a city or add a type of place.' : 'Search opens in Google Maps. Embedded search needs a Maps browser key.';
+button.disabled = false;
+window.gm_authFailure = () => {status.textContent = 'Google rejected the Maps key. Check API and website restrictions.'};
+$('form').onsubmit = async event => {
+  event.preventDefault();
+  const city = $('#city').value.trim(), term = $('#term').value.trim();
+  const query = term ? term + ' in ' + city : city;
+  if (event.submitter?.value === 'earth') {
+    window.open('https://earth.google.com/web/search/' + encodeURIComponent(city), '_blank', 'noopener,noreferrer');
+    return;
+  }
+  if (event.submitter?.value === 'agent') {
+    location.assign('/geo-merchant-ai-agents/chat.html#ask=' + encodeURIComponent('Find ' + (term || 'local businesses') + ' in ' + city));
+    return;
+  }
+  link.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
+  link.hidden = false;
+  if (!key) return window.open(link.href,'_blank','noopener,noreferrer');
+  button.disabled = true;
+  canvas.hidden = true;
+  $('ol').replaceChildren();
+  status.textContent = 'Searching Google Places…';
+  try {
+    const {maps} = await loadGoogleMaps(key);
+    const {Place} = await maps.importLibrary('places');
+    const {places} = await Place.searchByText({textQuery:query, fields:['displayName','formattedAddress','location','viewport','googleMapsURI','attributions'],maxResultCount:term?10:1});
+    const results = places.filter(p=>p.location);
+    if (!results.length) {status.textContent='No matches. Try including the state or country.'; return}
+    canvas.hidden = false;
+    const map = new maps.Map(canvas,{center:results[0].location,zoom:14});
+    const bounds = new maps.LatLngBounds();
+    for (const p of results) {
+      bounds.extend(p.location);
+      map.data.add({geometry:p.location});
+      const item=document.createElement('li'), a=document.createElement('a');
+      a.href=p.googleMapsURI || link.href;
+      a.target='_blank';
+      a.rel='noopener noreferrer';
+      a.textContent=p.displayName;
+      item.append(a,' · '+(p.formattedAddress || ''));
+      for (const credit of p.attributions || []) item.append(' / ' + credit.provider);
+      $('ol').append(item);
+    }
+    if(results.length>1) map.fitBounds(bounds,50);
+    else if(results[0].viewport) map.fitBounds(results[0].viewport);
+    status.textContent='Google Places matches for '+query;
+  } catch {
+    status.textContent='Search unavailable. Check connectivity, billing, Maps JavaScript API and Places API (New).';
+  } finally {button.disabled=false}
+};
+</script>
+<link rel="stylesheet" href="/geo-merchant-ai-agents/operations.css"><link rel="stylesheet" href="/geo-merchant-ai-agents/light.css"><link rel="stylesheet" href="/geo-merchant-ai-agents/expressive.css"><script type="module" src="/geo-merchant-ai-agents/shell.js"></script><script type="module" src="/geo-merchant-ai-agents/operations.js"></script></html>
