@@ -1,5 +1,7 @@
 # MerchantVerse AI and Geo Agents
 
+**Website:** https://vivekmlresearch.github.io/geo-merchant-ai-agents/
+
 [Business overview](http://127.0.0.1:8080/) | [AI traceability](http://127.0.0.1:8080/activity.html) | [Open the local decision lab](http://127.0.0.1:8080/twin.html) | [Product vision and local setup](docs/merchantverse.md) | [20 specialist skills](Skills.md)
 
 Run the local-only application with `./.venv/Scripts/python.exe scripts/local.py`. Cloud connections and payment operations are disabled in this profile.
