@@ -1,6 +1,6 @@
 # MerchantVerse AI and Geo Agents
 
-**Website:** https://vivekmlresearch.github.io/geo-merchant-ai-agents/ (the Merchant AI app on sample data and recorded results)
+**Website:** https://vivekmlresearch.github.io/geo-merchant-ai-agents/ (the Merchant AI app on sample data and recorded results).
 
 To update it, run `python scripts/build_site.py OUT_DIR` with an empty folder and publish that folder as the `gh-pages` branch.
 
